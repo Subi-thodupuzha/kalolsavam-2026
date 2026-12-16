@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>സ്കൂൾ കലോത്സവം 2026 - വെബ് ആപ്പ്</title>
+
+  <!-- Tailwind CSS (ഡിസൈൻ മനോഹരമാക്കാൻ) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- മലയാളം Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manjari:wght@400;700&family=Noto+Sans+Malayalam:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Noto Sans Malayalam', sans-serif;
+      background-color: #f1f5f9;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .title-font {
+      font-family: 'Manjari', 'Noto Sans Malayalam', sans-serif;
+    }
+
+    /* സ്ക്രോളിംഗ് അറിയിപ്പ് ബാറിനുള്ള അനിമേഷൻ */
+    .ticker-wrap {
+      overflow: hidden;
+      white-space: nowrap;
+      position: relative;
+    }
+
+    .ticker-move {
+      display: inline-block;
+      padding-left: 100%;
+      animation: ticker 22s linear infinite;
+    }
+
+    .ticker-wrap:hover .ticker-move {
+      animation-play-state: paused;
+    }
+
+    @keyframes ticker {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-100%, 0, 0); }
+    }
+
+    /* താഴെയുള്ള മെനു ബാറിലെ ആക്ടീവ് ടാബ് സ്റ്റൈൽ */
+    .nav-btn.active {
+      color: #7c2d12;
+      font-weight: 700;
+    }
+    .nav-btn.active .nav-icon {
+      background-color: #ffedd5;
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body class="text-slate-800">
+
+  <!-- മൊബൈൽ ആപ്പ് കണ്ടെയ്നർ (കമ്പ്യൂട്ടറിലും ഫോൺ വലുപ്പത്തിൽ കാണാൻ) -->
+  <div class="max-w-md mx-auto min-h-screen bg-slate-50 shadow-xl relative pb-24">
+
+    <!-- 1. ഹെഡർ ബാനർ (Hero Header) -->
+    <header class="bg-gradient-to-br from-amber-700 via-orange-700 to-rose-800 text-white rounded-b-3xl p-5 shadow-lg relative overflow-hidden">
+      <div class="flex items-center justify-between mb-3">
+        <span class="bg-white/20 backdrop-blur-sm text-xs px-3 py-1 rounded-full font-medium">
+          കേരള സ്കൂൾ കലോത്സവം 2026-27
+        </span>
+        <span class="text-lg">🎭🎶🎨</span>
+      </div>
+
+      <!-- ഇവിടെ നിങ്ങളുടെ കലോത്സവത്തിന്റെ പേരും സ്ഥലവും മാറ്റാം -->
+      <h1 class="title-font text-2xl font-bold leading-snug tracking-wide">
+        റവന്യൂ ജില്ലാ സ്കൂൾ കലോത്സവം
+      </h1>
+      <p class="text-amber-100 text-sm mt-1 flex items-center gap-1.5">
+        <span>📍</span> സെന്റ് ജോസഫ്സ് HSS, കരിമണ്ണൂർ
+      </p>
+
+      <div class="mt-4 pt-3 border-t border-white/20 flex items-center justify-between text-xs text-amber-50">
+        <span>📅 ഡിസംബർ 1 – 4</span>
+        <span class="bg-emerald-500/30 border border-emerald-300/40 px-2.5 py-0.5 rounded-full">
+          തത്സമയ അപ്‌ഡേറ്റുകൾ
+        </span>
+      </div>
+    </header>
+
+    <!-- 2. സ്ക്രോളിംഗ് അറിയിപ്പ് ബാർ (Scrolling Announcement Ticker) -->
+    <div class="mx-4 -mt-3 bg-white rounded-xl shadow-md border border-amber-100 flex items-center overflow-hidden relative z-10">
+      <div class="bg-red-600 text-white text-xs font-bold px-3 py-2.5 shrink-0 flex items-center gap-1">
+        <span>📢</span> അറിയിപ്പ്
+      </div>
+      <div class="ticker-wrap py-2 text-xs font-medium text-slate-700 w-full">
+        <div class="ticker-move">
+          ✦ മത്സരാർത്ഥികൾ നിർദ്ദേശിച്ച സമയത്തിന് 30 മിനിറ്റ് മുമ്പ് വേദിയിൽ റിപ്പോർട്ട് ചെയ്യേണ്ടതാണ്. &nbsp;&nbsp;&nbsp;
+          ✦ ഒന്നിലധികം വേദികളിൽ പങ്കെടുക്കുന്നവർ സ്റ്റേജ് മാനേജരെ മുൻകൂട്ടി അറിയിക്കുക. &nbsp;&nbsp;&nbsp;
+          ✦ മത്സരഫലങ്ങൾ 'ഫലങ്ങൾ' എന്ന മെനുവിൽ തത്സമയം ലഭ്യമാണ്.
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= ടാബ് 1: ഹോം സ്ക്രീൻ (HOME) ================= -->
+    <main id="tab-home" class="tab-content p-4 space-y-5">
+
+      <!-- ദിവസങ്ങളുടെ ചുരുക്കം (4 Days Strip) -->
+      <section>
+        <div class="grid grid-cols-4 gap-2 text-center">
+          <div class="bg-white p-2.5 rounded-2xl shadow-sm border border-slate-100">
+            <div class="text-[11px] text-slate-500">ഡിസം 1</div>
+            <div class="font-bold text-orange-700 text-sm mt-0.5">ദിനം 1</div>
+            <div class="text-[10px] bg-orange-50 text-orange-800 rounded-full mt-1 py-0.5">52 ഇനം</div>
+          </div>
+          <div class="bg-white p-2.5 rounded-2xl shadow-sm border border-slate-100">
+            <div class="text-[11px] text-slate-500">ഡിസം 2</div>
+            <div class="font-bold text-orange-700 text-sm mt-0.5">ദിനം 2</div>
+            <div class="text-[10px] bg-orange-50 text-orange-800 rounded-full mt-1 py-0.5">92 ഇനം</div>
+          </div>
+          <div class="bg-white p-2.5 rounded-2xl shadow-sm border border-slate-100">
+            <div class="text-[11px] text-slate-500">ഡിസം 3</div>
+            <div class="font-bold text-orange-700 text-sm mt-0.5">ദിനം 3</div>
+            <div class="text-[10px] bg-orange-50 text-orange-800 rounded-full mt-1 py-0.5">37 ഇനം</div>
+          </div>
+          <div class="bg-white p-2.5 rounded-2xl shadow-sm border border-slate-100">
+            <div class="text-[11px] text-slate-500">ഡിസം 4</div>
+            <div class="font-bold text-orange-700 text-sm mt-0.5">ദിനം 4</div>
+            <div class="text-[10px] bg-orange-50 text-orange-800 rounded-full mt-1 py-0.5">30 ഇനം</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- പ്രധാന മെനു കാർഡുകൾ (Dashboard Grid) -->
+      <section>
+        <h2 class="text-sm font-bold text-slate-700 mb-3 px-1">പ്രധാന സേവനങ്ങൾ</h2>
+        <div class="grid grid-cols-2 gap-3">
+
+          <button onclick="switchTab('schedule')" class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 text-left hover:border-orange-300 active:scale-95 transition">
+            <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl mb-2.5">🗓️</div>
+            <div class="font-bold text-sm text-slate-800">സമയക്രമം</div>
+            <div class="text-xs text-slate-500 mt-0.5">4 ദിവസം · എല്ലാ ഇനങ്ങളും</div>
+          </button>
+
+          <button onclick="switchTab('venues')" class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 text-left hover:border-orange-300 active:scale-95 transition">
+            <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl mb-2.5">📍</div>
+            <div class="font-bold text-sm text-slate-800">വേദികൾ</div>
+            <div class="text-xs text-slate-500 mt-0.5">വഴി · Google Maps</div>
+          </button>
+
+          <button onclick="switchTab('results')" class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 text-left hover:border-orange-300 active:scale-95 transition">
+            <div class="w-10 h-10 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center text-xl mb-2.5">🏆</div>
+            <div class="font-bold text-sm text-slate-800">മത്സരഫലങ്ങൾ</div>
+            <div class="text-xs text-slate-500 mt-0.5">തത്സമയ ഫലം · പോയിന്റ്</div>
+          </button>
+
+          <button onclick="alert('അടുത്ത ഘട്ടത്തിൽ ഇവിടെ Cropper.js പോസ്റ്റർ മേക്കർ ചേർക്കാം!')" class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 text-left hover:border-orange-300 active:scale-95 transition">
+            <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center text-xl mb-2.5">🎨</div>
+            <div class="font-bold text-sm text-slate-800">വിജയികളുടെ പോസ്റ്റർ</div>
+            <div class="text-xs text-slate-500 mt-0.5">ഫോട്ടോ ചേർത്ത് നിർമ്മിക്കാം</div>
+          </button>
+
+        </div>
+      </section>
+
+      <!-- എമർജൻസി കോൾ ബട്ടണുകൾ (Click-to-Call) -->
+      <section class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100">
+        <h2 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-3">അടിയന്തര സഹായത്തിന് (തൊട്ടാൽ വിളിക്കാം)</h2>
+        <div class="grid grid-cols-3 gap-2 text-center">
+          <a href="tel:108" class="bg-red-50 border border-red-100 p-2.5 rounded-xl active:scale-95 transition">
+            <div class="text-lg">🚑</div>
+            <div class="text-[11px] font-bold text-red-700 mt-1">ആംബുലൻസ്</div>
+            <div class="text-xs font-extrabold text-red-900">108</div>
+          </a>
+          <a href="tel:9947502789" class="bg-blue-50 border border-blue-100 p-2.5 rounded-xl active:scale-95 transition">
+            <div class="text-lg">📞</div>
+            <div class="text-[11px] font-bold text-blue-700 mt-1">കൺവീനർ</div>
+            <div class="text-[11px] font-extrabold text-blue-900">വിളിക്കുക</div>
+          </a>
+          <a href="tel:112" class="bg-amber-50 border border-amber-100 p-2.5 rounded-xl active:scale-95 transition">
+            <div class="text-lg">🚨</div>
+            <div class="text-[11px] font-bold text-amber-700 mt-1">ഹെൽപ്‌ലൈൻ</div>
+            <div class="text-xs font-extrabold text-amber-900">112</div>
+          </a>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ================= ടാബ് 2: സമയക്രമം (SCHEDULE) ================= -->
+    <section id="tab-schedule" class="tab-content hidden p-4 space-y-3">
+      <h2 class="text-base font-bold text-slate-800">🗓️ ഇന്നത്തെ മത്സര സമയക്രമം</h2>
+      <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100">
+        <div class="flex justify-between items-center">
+          <span class="text-xs font-bold bg-orange-100 text-orange-800 px-2.5 py-0.5 rounded-full">വേദി 1 · പ്രധാന സ്റ്റേജ്</span>
+          <span class="text-xs font-semibold text-slate-500">രാവിലെ 9:30</span>
+        </div>
+        <h3 class="font-bold text-sm mt-2">ഉദ്ഘാടന സമ്മേളനം & മോഹിനിയാട്ടം (HSS)</h3>
+      </div>
+      <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100">
+        <div class="flex justify-between items-center">
+          <span class="text-xs font-bold bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full">വേദി 2 · ഓഡിറ്റോറിയം</span>
+          <span class="text-xs font-semibold text-slate-500">രാവിലെ 10:00</span>
+        </div>
+        <h3 class="font-bold text-sm mt-2">മാപ്പിളപ്പാട്ട് & നാടൻപാട്ട് (HS)</h3>
+      </div>
+    </section>
+
+    <!-- ================= ടാബ് 3: വേദികൾ (VENUES) ================= -->
+    <section id="tab-venues" class="tab-content hidden p-4 space-y-3">
+      <h2 class="text-base font-bold text-slate-800">📍 പ്രധാന വേദികൾ</h2>
+      <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 flex justify-between items-center">
+        <div>
+          <div class="font-bold text-sm">വേദി 1 - നിള (പ്രധാന വേദി)</div>
+          <div class="text-xs text-slate-500 mt-0.5">സ്കൂൾ ഗ്രൗണ്ട് പന്തൽ</div>
+        </div>
+        <a href="https://maps.google.com" target="_blank" class="bg-emerald-600 text-white text-xs font-bold px-3 py-2 rounded-xl">
+          വഴി കാണുക ↗
+        </a>
+      </div>
+      <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 flex justify-between items-center">
+        <div>
+          <div class="font-bold text-sm">വേദി 2 - പെരിയാർ</div>
+          <div class="text-xs text-slate-500 mt-0.5">സ്കൂൾ ഓഡിറ്റോറിയം</div>
+        </div>
+        <a href="https://maps.google.com" target="_blank" class="bg-emerald-600 text-white text-xs font-bold px-3 py-2 rounded-xl">
+          വഴി കാണുക ↗
+        </a>
+      </div>
+    </section>
+
+    <!-- ================= ടാബ് 4: മത്സരഫലങ്ങൾ (RESULTS) ================= -->
+    <section id="tab-results" class="tab-content hidden p-4 space-y-3">
+      <h2 class="text-base font-bold text-slate-800">🏆 പ്രസിദ്ധീകരിച്ച ഫലങ്ങൾ</h2>
+      <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100">
+        <div class="text-xs text-orange-700 font-bold">HS വിഭാഗം · ലളിതഗാനം</div>
+        <div class="mt-2 space-y-1 text-xs">
+          <div class="flex justify-between py-1 border-b border-slate-100">
+            <span>🥇 ഒന്നാം സ്ഥാനം (A Grade)</span>
+            <span class="font-bold">അനന്യ കെ. (തൊടുപുഴ)</span>
+          </div>
+          <div class="flex justify-between py-1">
+            <span>🥈 രണ്ടാം സ്ഥാനം (A Grade)</span>
+            <span class="font-bold">അർജുൻ പി. (കട്ടപ്പന)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. താഴെയുള്ള മെനു ബാർ (Fixed Bottom Navigation Bar) -->
+    <nav class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-white/95 backdrop-blur-md border-t border-slate-200 px-2 py-1.5 flex justify-around items-center z-50">
+      <button onclick="switchTab('home')" id="btn-home" class="nav-btn active flex flex-col items-center p-1 text-slate-500 w-16">
+        <span class="nav-icon px-3 py-1 rounded-full text-lg transition">🏠</span>
+        <span class="text-[11px] mt-0.5">ഹോം</span>
+      </button>
+
+      <button onclick="switchTab('schedule')" id="btn-schedule" class="nav-btn flex flex-col items-center p-1 text-slate-500 w-16">
+        <span class="nav-icon px-3 py-1 rounded-full text-lg transition">🗓️</span>
+        <span class="text-[11px] mt-0.5">സമയക്രമം</span>
+      </button>
+
+      <button onclick="switchTab('venues')" id="btn-venues" class="nav-btn flex flex-col items-center p-1 text-slate-500 w-16">
+        <span class="nav-icon px-3 py-1 rounded-full text-lg transition">📍</span>
+        <span class="text-[11px] mt-0.5">വേദികൾ</span>
+      </button>
+
+      <button onclick="switchTab('results')" id="btn-results" class="nav-btn flex flex-col items-center p-1 text-slate-500 w-16">
+        <span class="nav-icon px-3 py-1 rounded-full text-lg transition">🏆</span>
+        <span class="text-[11px] mt-0.5">ഫലങ്ങൾ</span>
+      </button>
+    </nav>
+
+  </div>
+
+  <!-- ടാബുകൾ മാറാനുള്ള ലളിതമായ JavaScript -->
+  <script>
+    function switchTab(tabName) {
+      // എല്ലാ പേജുകളും മറയ്ക്കുക
+      document.querySelectorAll('.tab-content').forEach(el => {
+        el.classList.add('hidden');
+      });
+
+      // തിരഞ്ഞെടുത്ത പേജ് കാണിക്കുക
+      document.getElementById('tab-' + tabName).classList.remove('hidden');
+
+      // താഴെയുള്ള മെനു ബട്ടണുകളുടെ നിറം മാറ്റുക
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      document.getElementById('btn-' + tabName).classList.add('active');
+
+      // മുകളിലേക്ക് സ്ക്രോൾ ചെയ്യുക
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+
+</body>
+</html>
