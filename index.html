@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>സ്കൂൾ കലോത്സവം 2026 - വെബ് ആപ്പ്</title>
 
-  <!-- Tailwind CSS (ഡിസൈൻ മനോഹരമാക്കാൻ) -->
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Cropper.js CSS & JS (ഫോട്ടോ സൂം ചെയ്യാനും ക്രമീകരിക്കാനും) -->
+  <!-- Cropper.js CSS & JS -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.css">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.js"></script>
 
@@ -75,9 +75,15 @@
   <!-- മൊബൈൽ ആപ്പ് കണ്ടെയ്നർ -->
   <div class="max-w-md mx-auto min-h-screen bg-slate-50 shadow-xl relative pb-24">
 
-    <!-- 1. ഹെഡർ ബാനർ (Hero Header) -->
+    <!-- 1. ഹെഡർ ബാനർ (ലോഗോ ഉൾപ്പെടുത്തിയത്) -->
     <header class="bg-gradient-to-br from-amber-700 via-orange-700 to-rose-800 text-white rounded-b-3xl p-5 shadow-lg relative overflow-hidden">
-     <img src="logo.png" alt="കലോത്സവം ലോഗോ" class="w-14 h-14 rounded-full object-cover bg-white p-1 shadow-md border-2 border-amber-200 shrink-0">
+      <div class="flex items-center justify-between gap-3 mb-3">
+        <span class="bg-white/20 backdrop-blur-sm text-xs px-3 py-1 rounded-full font-medium">
+          കേരള സ്കൂൾ കലോത്സവം 2026-27
+        </span>
+        <img src="logo.png" alt="കലോത്സവം ലോഗോ" class="w-14 h-14 rounded-full object-cover bg-white p-1 shadow-md border-2 border-amber-200 shrink-0">
+      </div>
+
       <h1 class="title-font text-2xl font-bold leading-snug tracking-wide">
         റവന്യൂ ജില്ലാ സ്കൂൾ കലോത്സവം
       </h1>
@@ -93,7 +99,7 @@
       </div>
     </header>
 
-    <!-- 2. സ്ക്രോളിംഗ് അറിയിപ്പ് ബാർ (Scrolling Announcement Ticker) -->
+    <!-- 2. സ്ക്രോളിംഗ് അറിയിപ്പ് ബാർ -->
     <div class="mx-4 -mt-3 bg-white rounded-xl shadow-md border border-amber-100 flex items-center overflow-hidden relative z-10">
       <div class="bg-red-600 text-white text-xs font-bold px-3 py-2.5 shrink-0 flex items-center gap-1">
         <span>📢</span> അറിയിപ്പ്
@@ -159,7 +165,6 @@
             <div class="text-xs text-slate-500 mt-0.5">തത്സമയ ഫലം · പോയിന്റ്</div>
           </button>
 
-          <!-- വിജയികളുടെ പോസ്റ്റർ കാർഡ് -->
           <button onclick="switchTab('poster')" class="bg-gradient-to-br from-rose-50 to-orange-50 p-4 rounded-2xl shadow-sm border border-rose-200 text-left hover:border-rose-400 active:scale-95 transition">
             <div class="w-10 h-10 rounded-xl bg-rose-600 text-white flex items-center justify-center text-xl mb-2.5 shadow-sm">🎨</div>
             <div class="font-bold text-sm text-rose-900">വിജയികളുടെ പോസ്റ്റർ</div>
@@ -255,39 +260,47 @@
 
     <!-- ================= ടാബ് 5: വിജയികളുടെ പോസ്റ്റർ മേക്കർ (POSTER MAKER) ================= -->
     <section id="tab-poster" class="tab-content hidden p-4 space-y-4">
-      <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100">
-        <h2 class="text-base font-bold text-slate-800 flex items-center gap-2">
-          <span>🎨</span> വിജയികളുടെ പോസ്റ്റർ മേക്കർ
-        </h2>
-        <p class="text-xs text-slate-500 mt-1">
-          നിങ്ങളുടെ ഫോട്ടോ തിരഞ്ഞെടുത്ത് സൂം ചെയ്തും വലിച്ചു നീക്കിയും ഫ്രെയിമിൽ കൃത്യമായി ക്രമീകരിക്കുക.
-        </p>
+      <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 space-y-4">
+        <div>
+          <h2 class="text-base font-bold text-slate-800 flex items-center gap-2">
+            <span>🎨</span> വിജയികളുടെ പോസ്റ്റർ മേക്കർ
+          </h2>
+          <p class="text-xs text-slate-500 mt-1">
+            താഴെ കാണുന്ന ഫ്രെയിമിലേക്ക് ഫോട്ടോ ചേർക്കാൻ 'വിജയിയുടെ ഫോട്ടോ തിരഞ്ഞെടുക്കുക' എന്ന ബട്ടൺ അമർത്തുക.
+          </p>
+        </div>
 
-        <!-- ഘട്ടം 1: ഫോട്ടോ അപ്‌ലോഡ് ബട്ടൺ -->
-        <div class="mt-4">
+        <!-- ഫ്രെയിം ആദ്യമേ കാണുന്ന എഡിറ്റർ ബോക്സ് -->
+        <div id="crop-wrapper" style="aspect-ratio: 4 / 5;" class="relative w-full bg-slate-200 rounded-xl overflow-hidden shadow-inner border border-slate-300 mx-auto">
+          <!-- ഫോട്ടോ ഇടുന്നതിന് മുമ്പ് സുതാര്യമായ ഭാഗത്ത് കാണുന്ന സൂചന -->
+          <div id="photo-placeholder" class="absolute inset-0 flex items-end justify-start p-6 pointer-events-none z-0">
+            <div class="w-1/2 h-1/2 flex flex-col items-center justify-center text-center text-slate-500">
+              <span class="text-2xl mb-1">🖼️</span>
+              <span class="text-[11px] font-semibold leading-tight">ഇവിടെ ഫോട്ടോ തെളിയും</span>
+            </div>
+          </div>
+
+          <!-- Cropper.js പ്രവർത്തിക്കുന്ന ഫോട്ടോ (ആദ്യം മറച്ചിരിക്കുന്നു) -->
+          <img id="crop-target-img" src="" alt="Upload Preview" class="hidden max-w-full">
+
+          <!-- മുകളിൽ ആദ്യമേ കാണുന്ന frame.png ഓവർലേ -->
+          <img id="frame-overlay-preview" src="frame.png" alt="Poster Frame" class="absolute inset-0 w-full h-full object-fill pointer-events-none z-20">
+        </div>
+
+        <!-- ഫോട്ടോ അപ്‌ലോഡ് ബട്ടൺ -->
+        <div>
           <label for="photo-upload" class="w-full cursor-pointer bg-gradient-to-r from-orange-600 to-rose-600 hover:from-orange-700 hover:to-rose-700 text-white font-bold text-sm py-3 px-4 rounded-xl shadow flex items-center justify-center gap-2 active:scale-95 transition">
-            <span>📷</span> വിജയിയുടെ ഫോട്ടോ തിരഞ്ഞെടുക്കുക
+            <span>📷</span> <span id="upload-btn-text">വിജയിയുടെ ഫോട്ടോ തിരഞ്ഞെടുക്കുക</span>
           </label>
           <input type="file" id="photo-upload" accept="image/*" class="hidden">
         </div>
 
-        <!-- ഘട്ടം 2: ഫോട്ടോ ക്രമീകരിക്കുന്ന ഭാഗം (Cropper + Frame Overlay) -->
-        <div id="poster-editor-box" class="hidden mt-5 space-y-4">
-          
+        <!-- സൂം & റൊട്ടേറ്റ് കൺട്രോൾ ബട്ടണുകൾ (ഫോട്ടോ ഇട്ട ശേഷം ആക്ടീവ് ആകും) -->
+        <div id="editor-controls" class="opacity-40 pointer-events-none transition-opacity space-y-3">
           <div class="text-center text-xs font-semibold text-amber-800 bg-amber-50 border border-amber-200 py-1.5 px-3 rounded-lg">
             ✂️ ഫോട്ടോ വലിച്ചു നീക്കിയും സൂം ചെയ്തും ഫ്രെയിമിൽ ശരിയാക്കുക
           </div>
 
-          <!-- എഡിറ്റർ ക്യാൻവാസ് ഏരിയ -->
-          <div id="crop-wrapper" class="relative w-full aspect-square bg-slate-200 rounded-xl overflow-hidden shadow-inner border border-slate-300 mx-auto">
-            <!-- Cropper.js പ്രവർത്തിക്കുന്ന ഫോട്ടോ -->
-            <img id="crop-target-img" src="" alt="Upload Preview" class="block max-w-full">
-            
-            <!-- മുകളിൽ കാണുന്ന frame.png ഓവർലേ (pointer-events-none ഉള്ളതിനാൽ താഴെയുള്ള ഫോട്ടോ നീക്കാൻ സാധിക്കും) -->
-            <img id="frame-overlay-preview" src="frame.png" alt="Poster Frame" class="absolute inset-0 w-full h-full object-fill pointer-events-none z-20">
-          </div>
-
-          <!-- സൂം & റൊട്ടേറ്റ് കൺട്രോൾ ബട്ടണുകൾ -->
           <div class="flex items-center justify-center gap-2 bg-slate-100 p-2 rounded-xl">
             <button type="button" onclick="zoomPhoto(-0.1)" class="bg-white border border-slate-200 w-10 h-10 rounded-lg font-bold text-lg shadow-sm active:scale-90" title="Zoom Out">➖</button>
             <button type="button" onclick="zoomPhoto(0.1)" class="bg-white border border-slate-200 w-10 h-10 rounded-lg font-bold text-lg shadow-sm active:scale-90" title="Zoom In">➕</button>
@@ -295,19 +308,19 @@
             <button type="button" onclick="rotatePhoto(90)" class="bg-white border border-slate-200 w-10 h-10 rounded-lg font-bold text-base shadow-sm active:scale-90" title="Rotate Right">⟳</button>
             <button type="button" onclick="resetPhoto()" class="bg-white border border-slate-200 px-3 h-10 rounded-lg font-semibold text-xs text-slate-600 shadow-sm active:scale-90">റീസെറ്റ്</button>
           </div>
-
-          <!-- ഘട്ടം 3: ഓപ്ഷണൽ ടെക്സ്റ്റ് (പേരും ഇനവും വേണമെങ്കിൽ മാത്രം) -->
-          <div class="space-y-2.5 pt-2 border-t border-slate-100">
-            <div class="text-xs font-bold text-slate-600">പേരും ഇനവും ചേർക്കാൻ (ആവശ്യമെങ്കിൽ മാത്രം):</div>
-            <input type="text" id="winner-name" placeholder="വിജയിയുടെ പേര് (ഉദാ: അൻവിത പി.)" class="w-full text-sm px-3 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-orange-500">
-            <input type="text" id="winner-item" placeholder="മത്സര ഇനം & സ്ഥാനം (ഉദാ: മാപ്പിളപ്പാട്ട് · ഒന്നാം സ്ഥാനം)" class="w-full text-sm px-3 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-orange-500">
-          </div>
-
-          <!-- ഘട്ടം 4: പോസ്റ്റർ തയ്യാറാക്കുക ബട്ടൺ -->
-          <button type="button" onclick="generatePoster()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm py-3.5 px-4 rounded-xl shadow-md flex items-center justify-center gap-2 active:scale-95 transition">
-            <span>✓</span> പോസ്റ്റർ തയ്യാറാക്കുക
-          </button>
         </div>
+
+        <!-- ഓപ്ഷണൽ ടെക്സ്റ്റ് (പേരും ഇനവും വേണമെങ്കിൽ മാത്രം) -->
+        <div class="space-y-2.5 pt-2 border-t border-slate-100">
+          <div class="text-xs font-bold text-slate-600">പേരും ഇനവും ചേർക്കാൻ (ആവശ്യമെങ്കിൽ മാത്രം):</div>
+          <input type="text" id="winner-name" placeholder="വിജയിയുടെ പേര് (ഉദാ: അൻവിത പി.)" class="w-full text-sm px-3 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-orange-500">
+          <input type="text" id="winner-item" placeholder="മത്സര ഇനം & സ്ഥാനം (ഉദാ: മാപ്പിളപ്പാട്ട് · ഒന്നാം സ്ഥാനം)" class="w-full text-sm px-3 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-orange-500">
+        </div>
+
+        <!-- പോസ്റ്റർ തയ്യാറാക്കുക ബട്ടൺ -->
+        <button type="button" id="generate-btn" onclick="generatePoster()" class="opacity-50 pointer-events-none w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm py-3.5 px-4 rounded-xl shadow-md flex items-center justify-center gap-2 active:scale-95 transition">
+          <span>✓</span> പോസ്റ്റർ തയ്യാറാക്കുക
+        </button>
 
         <!-- തയ്യാറായ പോസ്റ്റർ പ്രിവ്യൂ & ഡൗൺലോഡ് -->
         <div id="poster-result-box" class="hidden mt-6 pt-5 border-t-2 border-dashed border-slate-200 space-y-3 text-center">
@@ -327,7 +340,7 @@
       </div>
     </section>
 
-    <!-- 3. താഴെയുള്ള മെനു ബാർ (Fixed Bottom Navigation Bar - 5 ടാബുകൾ) -->
+    <!-- 3. താഴെയുള്ള മെനു ബാർ -->
     <nav class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-white/95 backdrop-blur-md border-t border-slate-200 px-1 py-1.5 flex justify-around items-center z-50">
       <button onclick="switchTab('home')" id="btn-home" class="nav-btn active flex flex-col items-center p-1 text-slate-500 w-16">
         <span class="nav-icon px-2.5 py-1 rounded-full text-base transition">🏠</span>
@@ -377,53 +390,45 @@
     // 2. പോസ്റ്റർ മേക്കർ വേരിയബിളുകൾ
     let cropper = null;
     let frameWidth = 1080;
-    let frameHeight = 1080;
+    let frameHeight = 1350;
     let generatedBlob = null;
 
     const frameImg = new Image();
     frameImg.crossOrigin = 'anonymous';
     frameImg.src = 'frame.png';
 
-    // frame.png ലോഡ് ആകുമ്പോൾ അതിന്റെ യഥാർത്ഥ അളവ് (Aspect Ratio) എഡിറ്ററിന് നൽകുന്നു
-    frameImg.onload = function () {
+    function applyFrameDimensions() {
       if (frameImg.naturalWidth && frameImg.naturalHeight) {
         frameWidth = frameImg.naturalWidth;
         frameHeight = frameImg.naturalHeight;
         const cropWrapper = document.getElementById('crop-wrapper');
         cropWrapper.style.aspectRatio = `${frameWidth} / ${frameHeight}`;
       }
-    };
+    }
 
-    // ഫോൾഡറിൽ frame.png ഇല്ലെങ്കിൽ മാത്രം താൽക്കാലികമായി ഒരു ഡിഫോൾട്ട് ഫ്രെയിം നിർമ്മിക്കുന്നു
+    // frame.png ലോഡ് ആകുമ്പോൾ അതിന്റെ യഥാർത്ഥ അളവ് നൽകുന്നു
+    frameImg.onload = applyFrameDimensions;
+    if (frameImg.complete && frameImg.naturalWidth) {
+      applyFrameDimensions();
+    }
+
+    // ഫോൾഡറിൽ frame.png ഇല്ലെങ്കിൽ മാത്രം താൽക്കാലികമായി ഒരു ഡിഫോൾട്ട് ഫ്രെയിം കാണിക്കുന്നു
     frameImg.onerror = function () {
       const fallbackCanvas = document.createElement('canvas');
       fallbackCanvas.width = 1080;
-      fallbackCanvas.height = 1080;
+      fallbackCanvas.height = 1350;
       const fctx = fallbackCanvas.getContext('2d');
 
-      // ഗോൾഡൻ & മെറൂൺ ബോർഡർ ഫ്രെയിം
       fctx.lineWidth = 44;
       fctx.strokeStyle = '#9a3412';
-      fctx.strokeRect(22, 22, 1036, 1036);
+      fctx.strokeRect(22, 22, 1036, 1306);
 
-      fctx.lineWidth = 10;
-      fctx.strokeStyle = '#f59e0b';
-      fctx.strokeRect(48, 48, 984, 984);
-
-      // മുകളിലെ ബാനർ
       fctx.fillStyle = '#9a3412';
       fctx.fillRect(44, 44, 992, 110);
       fctx.fillStyle = '#ffffff';
       fctx.font = 'bold 38px "Noto Sans Malayalam", sans-serif';
       fctx.textAlign = 'center';
       fctx.fillText('കേരള സ്കൂൾ കലോത്സവം 2026', 540, 112);
-
-      // താഴത്തെ ബാനർ
-      fctx.fillStyle = '#7c2d12';
-      fctx.fillRect(44, 926, 992, 110);
-      fctx.fillStyle = '#fde68a';
-      fctx.font = 'bold 36px "Noto Sans Malayalam", sans-serif';
-      fctx.fillText('അഭിനന്ദനങ്ങൾ · വിജയാശംസകൾ', 540, 992);
 
       const fallbackUrl = fallbackCanvas.toDataURL('image/png');
       document.getElementById('frame-overlay-preview').src = fallbackUrl;
@@ -434,7 +439,6 @@
     // 3. ഫോട്ടോ അപ്‌ലോഡ് ചെയ്യുമ്പോൾ Cropper.js തുടങ്ങുന്നു
     const photoUpload = document.getElementById('photo-upload');
     const cropTargetImg = document.getElementById('crop-target-img');
-    const editorBox = document.getElementById('poster-editor-box');
     const resultBox = document.getElementById('poster-result-box');
 
     photoUpload.addEventListener('change', function (e) {
@@ -444,7 +448,14 @@
       const reader = new FileReader();
       reader.onload = function (event) {
         resultBox.classList.add('hidden');
-        editorBox.classList.remove('hidden');
+        document.getElementById('photo-placeholder').classList.add('hidden');
+        cropTargetImg.classList.remove('hidden');
+        cropTargetImg.classList.add('block');
+
+        // കൺട്രോൾ ബട്ടണുകൾ ആക്ടീവ് ആക്കുന്നു
+        document.getElementById('editor-controls').classList.remove('opacity-40', 'pointer-events-none');
+        document.getElementById('generate-btn').classList.remove('opacity-50', 'pointer-events-none');
+        document.getElementById('upload-btn-text').textContent = 'മറ്റൊരു ഫോട്ടോ മാറ്റുക';
 
         if (cropper) {
           cropper.destroy();
@@ -504,7 +515,6 @@
       finalCanvas.height = frameHeight;
       const ctx = finalCanvas.getContext('2d');
 
-      // പശ്ചാത്തലം വെള്ള നിറമാക്കുക
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(0, 0, frameWidth, frameHeight);
 
@@ -514,32 +524,32 @@
       // 2. മുകളിൽ frame.png വരയ്ക്കുക
       ctx.drawImage(frameImg, 0, 0, frameWidth, frameHeight);
 
-      // 3. പേരും ഇനവും നൽകിയിട്ടുണ്ടെങ്കിൽ എഴുതുക
+      // 3. പേരും ഇനവും നൽകിയിട്ടുണ്ടെങ്കിൽ വലതുവശത്തെ ഒഴിഞ്ഞ ഭാഗത്ത് എഴുതുക
       const winnerName = document.getElementById('winner-name').value.trim();
       const winnerItem = document.getElementById('winner-item').value.trim();
 
       if (winnerName || winnerItem) {
-        const boxHeight = winnerName && winnerItem ? 130 : 85;
-        const boxY = frameHeight - boxHeight - 36;
-
-        // വായിക്കാൻ എളുപ്പത്തിനായി കറുത്ത സുതാര്യമായ ബാക്ക്ഗ്രൗണ്ട്
-        ctx.fillStyle = 'rgba(15, 23, 42, 0.78)';
-        ctx.beginPath();
-        ctx.roundRect(60, boxY, frameWidth - 120, boxHeight, 24);
-        ctx.fill();
+        const textCenterX = frameWidth * 0.74;
+        const maxTextWidth = frameWidth * 0.42;
+        const textBaseY = frameHeight * 0.68;
 
         ctx.textAlign = 'center';
         if (winnerName) {
           ctx.fillStyle = '#ffffff';
-          ctx.font = 'bold 42px "Noto Sans Malayalam", sans-serif';
-          ctx.fillText(winnerName, frameWidth / 2, boxY + 54);
+          ctx.font = `bold ${Math.round(frameWidth * 0.042)}px "Noto Sans Malayalam", sans-serif`;
+          ctx.shadowColor = 'rgba(0, 0, 0, 0.5)';
+          ctx.shadowBlur = 8;
+          ctx.fillText(winnerName, textCenterX, textBaseY, maxTextWidth);
         }
         if (winnerItem) {
-          ctx.fillStyle = '#fde047';
-          ctx.font = '600 30px "Noto Sans Malayalam", sans-serif';
-          const itemY = winnerName ? boxY + 102 : boxY + 54;
-          ctx.fillText(winnerItem, frameWidth / 2, itemY);
+          ctx.fillStyle = '#fef08a';
+          ctx.font = `600 ${Math.round(frameWidth * 0.028)}px "Noto Sans Malayalam", sans-serif`;
+          ctx.shadowColor = 'rgba(0, 0, 0, 0.5)';
+          ctx.shadowBlur = 6;
+          const itemY = winnerName ? textBaseY + Math.round(frameHeight * 0.045) : textBaseY;
+          ctx.fillText(winnerItem, textCenterX, itemY, maxTextWidth);
         }
+        ctx.shadowBlur = 0;
       }
 
       try {
@@ -548,7 +558,6 @@
         document.getElementById('download-poster-btn').href = dataUrl;
         resultBox.classList.remove('hidden');
 
-        // മൊബൈൽ ഷെയർ സപ്പോർട്ട് പരിശോധിക്കുന്നു
         finalCanvas.toBlob(function (blob) {
           generatedBlob = blob;
           if (navigator.canShare && blob) {
