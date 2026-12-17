@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>സ്കൂൾ കലോത്സവം 2026 - വെബ് ആപ്പ്</title>
+  <title>തൊടുപുഴ ഉപജില്ലാ സ്കൂൾ കലോത്സവം 2026</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -38,7 +38,7 @@
     .ticker-move {
       display: inline-block;
       padding-left: 100%;
-      animation: ticker 22s linear infinite;
+      animation: ticker 24s linear infinite;
     }
 
     .ticker-wrap:hover .ticker-move {
@@ -68,6 +68,10 @@
     .cropper-modal {
       background-color: transparent !important;
     }
+    .cropper-container {
+      width: 100% !important;
+      height: 100% !important;
+    }
   </style>
 </head>
 <body class="text-slate-800">
@@ -75,7 +79,7 @@
   <!-- മൊബൈൽ ആപ്പ് കണ്ടെയ്നർ -->
   <div class="max-w-md mx-auto min-h-screen bg-slate-50 shadow-xl relative pb-24">
 
-    <!-- 1. ഹെഡർ ബാനർ (ലോഗോ ഉൾപ്പെടുത്തിയത്) -->
+    <!-- 1. ഹെഡർ ബാനർ -->
     <header class="bg-gradient-to-br from-amber-700 via-orange-700 to-rose-800 text-white rounded-b-3xl p-5 shadow-lg relative overflow-hidden">
       <div class="flex items-center justify-between gap-3 mb-3">
         <span class="bg-white/20 backdrop-blur-sm text-xs px-3 py-1 rounded-full font-medium">
@@ -85,27 +89,27 @@
       </div>
 
       <h1 class="title-font text-2xl font-bold leading-snug tracking-wide">
-        റവന്യൂ ജില്ലാ സ്കൂൾ കലോത്സവം
+        തൊടുപുഴ ഉപജില്ലാ സ്കൂൾ കലോത്സവം
       </h1>
       <p class="text-amber-100 text-sm mt-1 flex items-center gap-1.5">
-        <span>📍</span> സെന്റ് ജോസഫ്സ് HSS, കരിമണ്ണൂർ
+        <span>📍</span> മുതലക്കോടം
       </p>
 
       <div class="mt-4 pt-3 border-t border-white/20 flex items-center justify-between text-xs text-amber-50">
-        <span>📅 ഡിസംബർ 1 – 4</span>
-        <span class="bg-emerald-500/30 border border-emerald-300/40 px-2.5 py-0.5 rounded-full">
-          തത്സമയ അപ്‌ഡേറ്റുകൾ
+        <span>📅 നവംബർ 16 – 19</span>
+        <span class="bg-emerald-500/30 border border-emerald-300/40 px-2.5 py-0.5 rounded-full flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-emerald-300 animate-pulse"></span> തത്സമയ അപ്‌ഡേറ്റുകൾ
         </span>
       </div>
     </header>
 
-    <!-- 2. സ്ക്രോളിംഗ് അറിയിപ്പ് ബാർ -->
+    <!-- 2. തത്സമയ സ്ക്രോളിംഗ് അറിയിപ്പ് ബാർ -->
     <div class="mx-4 -mt-3 bg-white rounded-xl shadow-md border border-amber-100 flex items-center overflow-hidden relative z-10">
       <div class="bg-red-600 text-white text-xs font-bold px-3 py-2.5 shrink-0 flex items-center gap-1">
         <span>📢</span> അറിയിപ്പ്
       </div>
       <div class="ticker-wrap py-2 text-xs font-medium text-slate-700 w-full">
-        <div class="ticker-move">
+        <div id="live-ticker-text" class="ticker-move">
           ✦ മത്സരാർത്ഥികൾ നിർദ്ദേശിച്ച സമയത്തിന് 30 മിനിറ്റ് മുമ്പ് വേദിയിൽ റിപ്പോർട്ട് ചെയ്യേണ്ടതാണ്. &nbsp;&nbsp;&nbsp;
           ✦ ഒന്നിലധികം വേദികളിൽ പങ്കെടുക്കുന്നവർ സ്റ്റേജ് മാനേജരെ മുൻകൂട്ടി അറിയിക്കുക. &nbsp;&nbsp;&nbsp;
           ✦ വിജയികളുടെ പോസ്റ്റർ നിർമ്മിക്കാൻ താഴെയുള്ള 'പോസ്റ്റർ' മെനു ഉപയോഗിക്കുക.
@@ -120,24 +124,24 @@
       <section>
         <div class="grid grid-cols-4 gap-2 text-center">
           <div class="bg-white p-2.5 rounded-2xl shadow-sm border border-slate-100">
-            <div class="text-[11px] text-slate-500">ഡിസം 1</div>
+            <div class="text-[11px] text-slate-500">നവം 16</div>
             <div class="font-bold text-orange-700 text-sm mt-0.5">ദിനം 1</div>
-            <div class="text-[10px] bg-orange-50 text-orange-800 rounded-full mt-1 py-0.5">52 ഇനം</div>
+            <div class="text-[10px] bg-orange-50 text-orange-800 rounded-full mt-1 py-0.5">ഉദ്ഘാടനം</div>
           </div>
           <div class="bg-white p-2.5 rounded-2xl shadow-sm border border-slate-100">
-            <div class="text-[11px] text-slate-500">ഡിസം 2</div>
+            <div class="text-[11px] text-slate-500">നവം 17</div>
             <div class="font-bold text-orange-700 text-sm mt-0.5">ദിനം 2</div>
-            <div class="text-[10px] bg-orange-50 text-orange-800 rounded-full mt-1 py-0.5">92 ഇനം</div>
+            <div class="text-[10px] bg-orange-50 text-orange-800 rounded-full mt-1 py-0.5">മത്സരങ്ങൾ</div>
           </div>
           <div class="bg-white p-2.5 rounded-2xl shadow-sm border border-slate-100">
-            <div class="text-[11px] text-slate-500">ഡിസം 3</div>
+            <div class="text-[11px] text-slate-500">നവം 18</div>
             <div class="font-bold text-orange-700 text-sm mt-0.5">ദിനം 3</div>
-            <div class="text-[10px] bg-orange-50 text-orange-800 rounded-full mt-1 py-0.5">37 ഇനം</div>
+            <div class="text-[10px] bg-orange-50 text-orange-800 rounded-full mt-1 py-0.5">മത്സരങ്ങൾ</div>
           </div>
           <div class="bg-white p-2.5 rounded-2xl shadow-sm border border-slate-100">
-            <div class="text-[11px] text-slate-500">ഡിസം 4</div>
+            <div class="text-[11px] text-slate-500">നവം 19</div>
             <div class="font-bold text-orange-700 text-sm mt-0.5">ദിനം 4</div>
-            <div class="text-[10px] bg-orange-50 text-orange-800 rounded-full mt-1 py-0.5">30 ഇനം</div>
+            <div class="text-[10px] bg-orange-50 text-orange-800 rounded-full mt-1 py-0.5">സമാപനം</div>
           </div>
         </div>
       </section>
@@ -162,7 +166,7 @@
           <button onclick="switchTab('results')" class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 text-left hover:border-orange-300 active:scale-95 transition">
             <div class="w-10 h-10 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center text-xl mb-2.5">🏆</div>
             <div class="font-bold text-sm text-slate-800">മത്സരഫലങ്ങൾ</div>
-            <div class="text-xs text-slate-500 mt-0.5">തത്സമയ ഫലം · പോയിന്റ്</div>
+            <div class="text-xs text-slate-500 mt-0.5">തത്സമയ ഫലം · വിജയികൾ</div>
           </button>
 
           <button onclick="switchTab('poster')" class="bg-gradient-to-br from-rose-50 to-orange-50 p-4 rounded-2xl shadow-sm border border-rose-200 text-left hover:border-rose-400 active:scale-95 transition">
@@ -171,6 +175,21 @@
             <div class="text-xs text-rose-700 mt-0.5">ഫോട്ടോ ചേർത്ത് നിർമ്മിക്കാം</div>
           </button>
 
+        </div>
+      </section>
+
+      <!-- പ്രധാന അറിയിപ്പുകൾ (Firebase-ൽ നിന്ന് തത്സമയം വരുന്നത്) -->
+      <section class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+            <span>📣</span> പ്രധാന അറിയിപ്പുകൾ
+          </h2>
+          <span class="text-[11px] bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full font-semibold">തത്സമയം</span>
+        </div>
+        <div id="home-announcements-list" class="space-y-2 text-xs text-slate-600">
+          <div class="p-2.5 bg-amber-50/60 rounded-xl border border-amber-100">
+            മത്സരാർത്ഥികൾ നിർദ്ദേശിച്ച സമയത്തിന് 30 മിനിറ്റ് മുമ്പ് വേദിയിൽ റിപ്പോർട്ട് ചെയ്യേണ്ടതാണ്.
+          </div>
         </div>
       </section>
 
@@ -196,11 +215,18 @@
         </div>
       </section>
 
+      <!-- അഡ്മിൻ പോർട്ടൽ ബട്ടൺ -->
+      <div class="pt-2 text-center">
+        <button onclick="openAdminModal()" class="inline-flex items-center gap-2 bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow active:scale-95 transition">
+          <span>🔐</span> അഡ്മിൻ പോർട്ടൽ (സംഘാടകർക്ക്)
+        </button>
+      </div>
+
     </main>
 
     <!-- ================= ടാബ് 2: സമയക്രമം (SCHEDULE) ================= -->
     <section id="tab-schedule" class="tab-content hidden p-4 space-y-3">
-      <h2 class="text-base font-bold text-slate-800">🗓️ ഇന്നത്തെ മത്സര സമയക്രമം</h2>
+      <h2 class="text-base font-bold text-slate-800">🗓️ മത്സര സമയക്രമം</h2>
       <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100">
         <div class="flex justify-between items-center">
           <span class="text-xs font-bold bg-orange-100 text-orange-800 px-2.5 py-0.5 rounded-full">വേദി 1 · പ്രധാന സ്റ്റേജ്</span>
@@ -222,7 +248,7 @@
       <h2 class="text-base font-bold text-slate-800">📍 പ്രധാന വേദികൾ</h2>
       <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 flex justify-between items-center">
         <div>
-          <div class="font-bold text-sm">വേദി 1 - നിള (പ്രധാന വേദി)</div>
+          <div class="font-bold text-sm">വേദി 1 - പ്രധാന വേദി</div>
           <div class="text-xs text-slate-500 mt-0.5">സ്കൂൾ ഗ്രൗണ്ട് പന്തൽ</div>
         </div>
         <a href="https://maps.google.com" target="_blank" class="bg-emerald-600 text-white text-xs font-bold px-3 py-2 rounded-xl">
@@ -231,8 +257,8 @@
       </div>
       <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 flex justify-between items-center">
         <div>
-          <div class="font-bold text-sm">വേദി 2 - പെരിയാർ</div>
-          <div class="text-xs text-slate-500 mt-0.5">സ്കൂൾ ഓഡിറ്റോറിയം</div>
+          <div class="font-bold text-sm">വേദി 2 - ഓഡിറ്റോറിയം</div>
+          <div class="text-xs text-slate-500 mt-0.5">പ്രധാന കെട്ടിടം</div>
         </div>
         <a href="https://maps.google.com" target="_blank" class="bg-emerald-600 text-white text-xs font-bold px-3 py-2 rounded-xl">
           വഴി കാണുക ↗
@@ -240,25 +266,25 @@
       </div>
     </section>
 
-    <!-- ================= ടാബ് 4: മത്സരഫലങ്ങൾ (RESULTS) ================= -->
+    <!-- ================= ടാബ് 4: തത്സമയ മത്സരഫലങ്ങൾ (RESULTS) ================= -->
     <section id="tab-results" class="tab-content hidden p-4 space-y-3">
-      <h2 class="text-base font-bold text-slate-800">🏆 പ്രസിദ്ധീകരിച്ച ഫലങ്ങൾ</h2>
-      <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100">
-        <div class="text-xs text-orange-700 font-bold">HS വിഭാഗം · ലളിതഗാനം</div>
-        <div class="mt-2 space-y-1 text-xs">
-          <div class="flex justify-between py-1 border-b border-slate-100">
-            <span>🥇 ഒന്നാം സ്ഥാനം (A Grade)</span>
-            <span class="font-bold">അനന്യ കെ. (തൊടുപുഴ)</span>
-          </div>
-          <div class="flex justify-between py-1">
-            <span>🥈 രണ്ടാം സ്ഥാനം (A Grade)</span>
-            <span class="font-bold">അർജുൻ പി. (കട്ടപ്പന)</span>
-          </div>
+      <div class="flex items-center justify-between">
+        <h2 class="text-base font-bold text-slate-800">🏆 തത്സമയ മത്സരഫലങ്ങൾ</h2>
+        <span class="text-[11px] bg-emerald-100 text-emerald-800 font-bold px-2.5 py-0.5 rounded-full">Live</span>
+      </div>
+
+      <!-- ഫലം തിരയാനുള്ള ബോക്സ് -->
+      <input type="text" id="result-search" onkeyup="filterResults()" placeholder="🔍 ഇനത്തിന്റെയോ വിജയിയുടെയോ പേര് തിരയുക..." class="w-full bg-white text-xs px-3.5 py-2.5 rounded-xl border border-slate-200 shadow-sm focus:outline-none focus:border-orange-500">
+
+      <!-- Firebase-ൽ നിന്ന് ഫലങ്ങൾ ലോഡ് ആകുന്ന ഭാഗം -->
+      <div id="live-results-container" class="space-y-3">
+        <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 text-center text-xs text-slate-500">
+          ഫലങ്ങൾ ലോഡ് ചെയ്യുന്നു...
         </div>
       </div>
     </section>
 
-    <!-- ================= ടാബ് 5: വിജയികളുടെ പോസ്റ്റർ മേക്കർ (POSTER MAKER) ================= -->
+    <!-- ================= ടാബ് 5: വിജയികളുടെ പോസ്റ്റർ മേക്കർ ================= -->
     <section id="tab-poster" class="tab-content hidden p-4 space-y-4">
       <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 space-y-4">
         <div>
@@ -272,7 +298,6 @@
 
         <!-- ഫ്രെയിം ആദ്യമേ കാണുന്ന എഡിറ്റർ ബോക്സ് -->
         <div id="crop-wrapper" style="aspect-ratio: 4 / 5;" class="relative w-full bg-slate-200 rounded-xl overflow-hidden shadow-inner border border-slate-300 mx-auto">
-          <!-- ഫോട്ടോ ഇടുന്നതിന് മുമ്പ് സുതാര്യമായ ഭാഗത്ത് കാണുന്ന സൂചന -->
           <div id="photo-placeholder" class="absolute inset-0 flex items-end justify-start p-6 pointer-events-none z-0">
             <div class="w-1/2 h-1/2 flex flex-col items-center justify-center text-center text-slate-500">
               <span class="text-2xl mb-1">🖼️</span>
@@ -280,10 +305,10 @@
             </div>
           </div>
 
-          <!-- Cropper.js പ്രവർത്തിക്കുന്ന ഫോട്ടോ (ആദ്യം മറച്ചിരിക്കുന്നു) -->
-          <img id="crop-target-img" src="" alt="Upload Preview" class="hidden max-w-full">
+          <div class="absolute inset-0 z-10">
+            <img id="crop-target-img" src="" alt="Upload Preview" class="hidden max-w-full">
+          </div>
 
-          <!-- മുകളിൽ ആദ്യമേ കാണുന്ന frame.png ഓവർലേ -->
           <img id="frame-overlay-preview" src="frame.png" alt="Poster Frame" class="absolute inset-0 w-full h-full object-fill pointer-events-none z-20">
         </div>
 
@@ -295,22 +320,22 @@
           <input type="file" id="photo-upload" accept="image/*" class="hidden">
         </div>
 
-        <!-- സൂം & റൊട്ടേറ്റ് കൺട്രോൾ ബട്ടണുകൾ (ഫോട്ടോ ഇട്ട ശേഷം ആക്ടീവ് ആകും) -->
+        <!-- സൂം & റൊട്ടേറ്റ് കൺട്രോൾ ബട്ടണുകൾ -->
         <div id="editor-controls" class="opacity-40 pointer-events-none transition-opacity space-y-3">
           <div class="text-center text-xs font-semibold text-amber-800 bg-amber-50 border border-amber-200 py-1.5 px-3 rounded-lg">
             ✂️ ഫോട്ടോ വലിച്ചു നീക്കിയും സൂം ചെയ്തും ഫ്രെയിമിൽ ശരിയാക്കുക
           </div>
 
           <div class="flex items-center justify-center gap-2 bg-slate-100 p-2 rounded-xl">
-            <button type="button" onclick="zoomPhoto(-0.1)" class="bg-white border border-slate-200 w-10 h-10 rounded-lg font-bold text-lg shadow-sm active:scale-90" title="Zoom Out">➖</button>
-            <button type="button" onclick="zoomPhoto(0.1)" class="bg-white border border-slate-200 w-10 h-10 rounded-lg font-bold text-lg shadow-sm active:scale-90" title="Zoom In">➕</button>
-            <button type="button" onclick="rotatePhoto(-90)" class="bg-white border border-slate-200 w-10 h-10 rounded-lg font-bold text-base shadow-sm active:scale-90" title="Rotate Left">⟲</button>
-            <button type="button" onclick="rotatePhoto(90)" class="bg-white border border-slate-200 w-10 h-10 rounded-lg font-bold text-base shadow-sm active:scale-90" title="Rotate Right">⟳</button>
+            <button type="button" onclick="zoomPhoto(-0.1)" class="bg-white border border-slate-200 w-10 h-10 rounded-lg font-bold text-lg shadow-sm active:scale-90">➖</button>
+            <button type="button" onclick="zoomPhoto(0.1)" class="bg-white border border-slate-200 w-10 h-10 rounded-lg font-bold text-lg shadow-sm active:scale-90">➕</button>
+            <button type="button" onclick="rotatePhoto(-90)" class="bg-white border border-slate-200 w-10 h-10 rounded-lg font-bold text-base shadow-sm active:scale-90">⟲</button>
+            <button type="button" onclick="rotatePhoto(90)" class="bg-white border border-slate-200 w-10 h-10 rounded-lg font-bold text-base shadow-sm active:scale-90">⟳</button>
             <button type="button" onclick="resetPhoto()" class="bg-white border border-slate-200 px-3 h-10 rounded-lg font-semibold text-xs text-slate-600 shadow-sm active:scale-90">റീസെറ്റ്</button>
           </div>
         </div>
 
-        <!-- ഓപ്ഷണൽ ടെക്സ്റ്റ് (പേരും ഇനവും വേണമെങ്കിൽ മാത്രം) -->
+        <!-- ഓപ്ഷണൽ ടെക്സ്റ്റ് -->
         <div class="space-y-2.5 pt-2 border-t border-slate-100">
           <div class="text-xs font-bold text-slate-600">പേരും ഇനവും ചേർക്കാൻ (ആവശ്യമെങ്കിൽ മാത്രം):</div>
           <input type="text" id="winner-name" placeholder="വിജയിയുടെ പേര് (ഉദാ: അൻവിത പി.)" class="w-full text-sm px-3 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-orange-500">
@@ -326,7 +351,7 @@
         <div id="poster-result-box" class="hidden mt-6 pt-5 border-t-2 border-dashed border-slate-200 space-y-3 text-center">
           <div class="text-sm font-bold text-emerald-700">🎉 നിങ്ങളുടെ പോസ്റ്റർ തയ്യാറായി!</div>
           <img id="final-poster-img" src="" alt="Final Poster" class="w-full rounded-xl shadow-lg border border-slate-200 mx-auto">
-          
+
           <div class="grid grid-cols-1 gap-2 pt-2">
             <a id="download-poster-btn" href="#" download="kalolsavam-winner-poster.png" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm py-3 px-4 rounded-xl shadow flex items-center justify-center gap-2 active:scale-95 transition">
               <span>⬇️</span> പോസ്റ്റർ ഡൗൺലോഡ് ചെയ്യുക
@@ -336,12 +361,11 @@
             </button>
           </div>
         </div>
-
       </div>
     </section>
 
     <!-- 3. താഴെയുള്ള മെനു ബാർ -->
-    <nav class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-white/95 backdrop-blur-md border-t border-slate-200 px-1 py-1.5 flex justify-around items-center z-50">
+    <nav class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-white/95 backdrop-blur-md border-t border-slate-200 px-1 py-1.5 flex justify-around items-center z-40">
       <button onclick="switchTab('home')" id="btn-home" class="nav-btn active flex flex-col items-center p-1 text-slate-500 w-16">
         <span class="nav-icon px-2.5 py-1 rounded-full text-base transition">🏠</span>
         <span class="text-[10px] mt-0.5">ഹോം</span>
@@ -370,7 +394,78 @@
 
   </div>
 
-  <!-- ടാബ് നാവിഗേഷൻ & പോസ്റ്റർ മേക്കർ JavaScript -->
+  <!-- ================= അഡ്മിൻ പോർട്ടൽ പോപ്പ്-അപ്പ് (ADMIN MODAL) ================= -->
+  <div id="admin-modal" class="hidden fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+
+      <!-- മോഡൽ ഹെഡർ -->
+      <div class="bg-slate-800 text-white px-5 py-4 flex items-center justify-between shrink-0">
+        <div class="font-bold text-sm flex items-center gap-2">
+          <span>🔐</span> അഡ്മിൻ പോർട്ടൽ
+        </div>
+        <button onclick="closeAdminModal()" class="text-slate-300 hover:text-white text-lg font-bold px-2">✕</button>
+      </div>
+
+      <!-- മോഡൽ ഉള്ളടക്കം -->
+      <div class="p-5 overflow-y-auto space-y-5">
+
+        <!-- 1. പാസ്‌വേഡ് ലോഗിൻ സ്ക്രീൻ -->
+        <div id="admin-login-view" class="space-y-3">
+          <p class="text-xs text-slate-600">
+            അറിയിപ്പുകളും മത്സരഫലങ്ങളും ചേർക്കാൻ സംഘാടകർക്കുള്ള അഡ്മിൻ പാസ്‌വേഡ് നൽകുക:
+          </p>
+          <input type="password" id="admin-pass-input" onkeydown="if(event.key==='Enter') verifyAdminLogin()" placeholder="പാസ്‌വേഡ് ടൈപ്പ് ചെയ്യുക..." class="w-full text-sm px-3.5 py-3 rounded-xl border border-slate-300 focus:outline-none focus:border-orange-600">
+          <button onclick="verifyAdminLogin()" class="w-full bg-orange-600 hover:bg-orange-700 text-white font-bold text-sm py-3 rounded-xl shadow">
+            ലോഗിൻ ചെയ്യുക
+          </button>
+        </div>
+
+        <!-- 2. ലോഗിൻ ചെയ്ത ശേഷമുള്ള ഡാഷ്‌ബോർഡ് -->
+        <div id="admin-dashboard-view" class="hidden space-y-6">
+
+          <!-- പുതിയ അറിയിപ്പ് ചേർക്കാൻ -->
+          <div class="bg-amber-50 p-4 rounded-2xl border border-amber-200 space-y-3">
+            <h3 class="text-sm font-bold text-amber-900">📢 പുതിയ അറിയിപ്പ് ചേർക്കുക</h3>
+            <textarea id="new-announcement-input" rows="2" placeholder="അറിയിപ്പ് ഇവിടെ ടൈപ്പ് ചെയ്യുക..." class="w-full text-xs p-3 rounded-xl border border-amber-300 bg-white focus:outline-none focus:border-amber-600"></textarea>
+            <button onclick="addAnnouncement()" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs py-2.5 rounded-xl shadow-sm">
+              അറിയിപ്പ് പ്രസിദ്ധീകരിക്കുക
+            </button>
+
+            <!-- നിലവിലുള്ള അറിയിപ്പുകൾ നീക്കം ചെയ്യാൻ -->
+            <div id="admin-announcements-list" class="space-y-1.5 pt-2 border-t border-amber-200/70"></div>
+          </div>
+
+          <!-- പുതിയ മത്സരഫലം ചേർക്കാൻ -->
+          <div class="bg-purple-50 p-4 rounded-2xl border border-purple-200 space-y-2.5">
+            <h3 class="text-sm font-bold text-purple-900">🏆 പുതിയ മത്സരഫലം ചേർക്കുക</h3>
+
+            <select id="res-category" class="w-full text-xs p-2.5 rounded-xl border border-purple-200 bg-white">
+              <option value="LP വിഭാഗം">LP വിഭാഗം</option>
+              <option value="UP വിഭാഗം">UP വിഭാഗം</option>
+              <option value="HS വിഭാഗം" selected>HS വിഭാഗം</option>
+              <option value="HSS വിഭാഗം">HSS വിഭാഗം</option>
+            </select>
+
+            <input type="text" id="res-item" placeholder="മത്സര ഇനം (ഉദാ: മാപ്പിളപ്പാട്ട്)" class="w-full text-xs p-2.5 rounded-xl border border-purple-200 bg-white">
+            <input type="text" id="res-first" placeholder="🥇 ഒന്നാം സ്ഥാനം (പേര് & സ്കൂൾ)" class="w-full text-xs p-2.5 rounded-xl border border-purple-200 bg-white">
+            <input type="text" id="res-second" placeholder="🥈 രണ്ടാം സ്ഥാനം (പേര് & സ്കൂൾ)" class="w-full text-xs p-2.5 rounded-xl border border-purple-200 bg-white">
+            <input type="text" id="res-third" placeholder="🥉 മൂന്നാം സ്ഥാനം (ഓപ്ഷണൽ)" class="w-full text-xs p-2.5 rounded-xl border border-purple-200 bg-white">
+
+            <button onclick="addResult()" class="w-full bg-purple-700 hover:bg-purple-800 text-white font-bold text-xs py-3 rounded-xl shadow-sm">
+              ഫലം പ്രസിദ്ധീകരിക്കുക
+            </button>
+
+            <!-- നിലവിലുള്ള ഫലങ്ങൾ നീക്കം ചെയ്യാൻ -->
+            <div id="admin-results-list" class="space-y-1.5 pt-2 border-t border-purple-200/70"></div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= സാധാരണ UI & പോസ്റ്റർ മേക്കർ JavaScript ================= -->
   <script>
     // 1. ടാബുകൾ മാറാനുള്ള ഫംഗ്ഷൻ
     function switchTab(tabName) {
@@ -387,56 +482,51 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // 2. പോസ്റ്റർ മേക്കർ വേരിയബിളുകൾ
+    // 2. ഫലങ്ങൾ തിരയാനുള്ള ഫംഗ്ഷൻ
+    function filterResults() {
+      const q = document.getElementById('result-search').value.toLowerCase();
+      document.querySelectorAll('.result-card').forEach(card => {
+        const text = card.innerText.toLowerCase();
+        card.style.display = text.includes(q) ? 'block' : 'none';
+      });
+    }
+
+    // 3. പോസ്റ്റർ മേക്കർ (Cropper.js)
     let cropper = null;
     let frameWidth = 1080;
     let frameHeight = 1350;
     let generatedBlob = null;
 
     const frameImg = new Image();
-    frameImg.crossOrigin = 'anonymous';
     frameImg.src = 'frame.png';
 
     function applyFrameDimensions() {
       if (frameImg.naturalWidth && frameImg.naturalHeight) {
         frameWidth = frameImg.naturalWidth;
         frameHeight = frameImg.naturalHeight;
-        const cropWrapper = document.getElementById('crop-wrapper');
-        cropWrapper.style.aspectRatio = `${frameWidth} / ${frameHeight}`;
+        document.getElementById('crop-wrapper').style.aspectRatio = `${frameWidth} / ${frameHeight}`;
       }
     }
 
-    // frame.png ലോഡ് ആകുമ്പോൾ അതിന്റെ യഥാർത്ഥ അളവ് നൽകുന്നു
     frameImg.onload = applyFrameDimensions;
     if (frameImg.complete && frameImg.naturalWidth) {
       applyFrameDimensions();
     }
 
-    // ഫോൾഡറിൽ frame.png ഇല്ലെങ്കിൽ മാത്രം താൽക്കാലികമായി ഒരു ഡിഫോൾട്ട് ഫ്രെയിം കാണിക്കുന്നു
     frameImg.onerror = function () {
       const fallbackCanvas = document.createElement('canvas');
       fallbackCanvas.width = 1080;
       fallbackCanvas.height = 1350;
       const fctx = fallbackCanvas.getContext('2d');
-
       fctx.lineWidth = 44;
       fctx.strokeStyle = '#9a3412';
       fctx.strokeRect(22, 22, 1036, 1306);
-
-      fctx.fillStyle = '#9a3412';
-      fctx.fillRect(44, 44, 992, 110);
-      fctx.fillStyle = '#ffffff';
-      fctx.font = 'bold 38px "Noto Sans Malayalam", sans-serif';
-      fctx.textAlign = 'center';
-      fctx.fillText('കേരള സ്കൂൾ കലോത്സവം 2026', 540, 112);
-
       const fallbackUrl = fallbackCanvas.toDataURL('image/png');
       document.getElementById('frame-overlay-preview').src = fallbackUrl;
       frameImg.onload = null;
       frameImg.src = fallbackUrl;
     };
 
-    // 3. ഫോട്ടോ അപ്‌ലോഡ് ചെയ്യുമ്പോൾ Cropper.js തുടങ്ങുന്നു
     const photoUpload = document.getElementById('photo-upload');
     const cropTargetImg = document.getElementById('crop-target-img');
     const resultBox = document.getElementById('poster-result-box');
@@ -452,7 +542,6 @@
         cropTargetImg.classList.remove('hidden');
         cropTargetImg.classList.add('block');
 
-        // കൺട്രോൾ ബട്ടണുകൾ ആക്ടീവ് ആക്കുന്നു
         document.getElementById('editor-controls').classList.remove('opacity-40', 'pointer-events-none');
         document.getElementById('generate-btn').classList.remove('opacity-50', 'pointer-events-none');
         document.getElementById('upload-btn-text').textContent = 'മറ്റൊരു ഫോട്ടോ മാറ്റുക';
@@ -477,26 +566,15 @@
             toggleDragModeOnDblclick: false,
           });
         };
-
         cropTargetImg.src = event.target.result;
       };
       reader.readAsDataURL(file);
     });
 
-    // സൂം & റൊട്ടേറ്റ് കൺട്രോളുകൾ
-    function zoomPhoto(ratio) {
-      if (cropper) cropper.zoom(ratio);
-    }
+    function zoomPhoto(ratio) { if (cropper) cropper.zoom(ratio); }
+    function rotatePhoto(degree) { if (cropper) cropper.rotate(degree); }
+    function resetPhoto() { if (cropper) cropper.reset(); }
 
-    function rotatePhoto(degree) {
-      if (cropper) cropper.rotate(degree);
-    }
-
-    function resetPhoto() {
-      if (cropper) cropper.reset();
-    }
-
-    // 4. ഫോട്ടോയും frame.png-ഉം ചേർത്ത് അവസാന പോസ്റ്റർ നിർമ്മിക്കുന്നു
     function generatePoster() {
       if (!cropper) {
         alert('ആദ്യം ഒരു ഫോട്ടോ തിരഞ്ഞെടുക്കുക.');
@@ -517,20 +595,15 @@
 
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(0, 0, frameWidth, frameHeight);
-
-      // 1. ക്രമീകരിച്ച ഫോട്ടോ വരയ്ക്കുക
       ctx.drawImage(croppedCanvas, 0, 0, frameWidth, frameHeight);
-
-      // 2. മുകളിൽ frame.png വരയ്ക്കുക
       ctx.drawImage(frameImg, 0, 0, frameWidth, frameHeight);
 
-      // 3. പേരും ഇനവും നൽകിയിട്ടുണ്ടെങ്കിൽ വലതുവശത്തെ ഒഴിഞ്ഞ ഭാഗത്ത് എഴുതുക
       const winnerName = document.getElementById('winner-name').value.trim();
       const winnerItem = document.getElementById('winner-item').value.trim();
 
       if (winnerName || winnerItem) {
-        const textCenterX = frameWidth * 0.74;
-        const maxTextWidth = frameWidth * 0.42;
+        const textCenterX = frameWidth * 0.76;
+        const maxTextWidth = frameWidth * 0.40;
         const textBaseY = frameHeight * 0.68;
 
         ctx.textAlign = 'center';
@@ -567,22 +640,249 @@
 
         resultBox.scrollIntoView({ behavior: 'smooth' });
       } catch (err) {
-        alert('ശ്രദ്ധിക്കുക: കമ്പ്യൂട്ടറിലെ ഫോൾഡറിൽ നിന്ന് നേരിട്ട് തുറക്കുമ്പോൾ ബ്രൗസർ സുരക്ഷ കാരണം ഡൗൺലോഡ് തടസ്സപ്പെടാം. GitHub Pages-ൽ അപ്‌ലോഡ് ചെയ്ത ശേഷം ഇത് പൂർണ്ണമായി പ്രവർത്തിക്കും.');
+        alert('GitHub Pages-ൽ അപ്‌ലോഡ് ചെയ്ത ശേഷം ഡൗൺലോഡ് പൂർണ്ണമായി പ്രവർത്തിക്കും.');
       }
     }
 
-    // മൊബൈലിൽ നേരിട്ട് ഷെയർ ചെയ്യാൻ
     async function sharePoster() {
       if (!generatedBlob) return;
       const file = new File([generatedBlob], 'kalolsavam-winner-poster.png', { type: 'image/png' });
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
         try {
-          await navigator.share({
-            title: 'കലോത്സവം വിജയി',
-            files: [file]
-          });
+          await navigator.share({ title: 'കലോത്സവം വിജയി', files: [file] });
         } catch (e) {}
       }
+    }
+  </script>
+
+  <!-- ================= FIREBASE FIRESTORE തത്സമയ കണക്ഷൻ ================= -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, collection, addDoc, deleteDoc, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // ⚠️ ഇവിടെ നിങ്ങളുടെ Firebase Console-ൽ നിന്ന് ലഭിച്ച firebaseConfig പേസ്റ്റ് ചെയ്യുക:
+    const firebaseConfig = {
+
+  apiKey: "AIzaSyA_c9LGdxjvGjmYI9NODASxoP2mHEkR6U0",
+
+  authDomain: "kalolsavam-live.firebaseapp.com",
+
+  projectId: "kalolsavam-live",
+
+  storageBucket: "kalolsavam-live.firebasestorage.app",
+
+  messagingSenderId: "1013794440882",
+
+  appId: "1:1013794440882:web:722b92964f16089420abab",
+
+  measurementId: "G-HXT9G6WWYH"
+
+};
+
+    };
+
+    // ⚠️ സംഘാടകർക്ക് അഡ്മിൻ പോർട്ടലിൽ കയറാനുള്ള പാസ്‌വേഡ് ഇവിടെ മാറ്റാം:
+    const ADMIN_PASSWORD = "admin2026";
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    let db = null;
+    const isConfigured = firebaseConfig.apiKey && firebaseConfig.apiKey !== "YOUR_API_KEY";
+
+    if (isConfigured) {
+      const app = initializeApp(firebaseConfig);
+      db = getFirestore(app);
+      startRealtimeListeners();
+    } else {
+      document.getElementById('live-results-container').innerHTML = `
+        <div class="bg-white p-4 rounded-2xl shadow-sm border border-amber-200 text-xs text-slate-600">
+          <div class="font-bold text-amber-800 mb-1">ℹ️ Firebase ബന്ധിപ്പിച്ചിട്ടില്ല</div>
+          Firebase Console-ൽ നിന്ന് ലഭിച്ച <code>firebaseConfig</code> കോഡിൽ പേസ്റ്റ് ചെയ്ത ശേഷം സേവ് ചെയ്യുക.
+        </div>
+      `;
+    }
+
+    // അഡ്മിൻ പോപ്പ്-അപ്പ് തുറക്കാനും അടക്കാനും
+    window.openAdminModal = function () {
+      document.getElementById('admin-modal').classList.remove('hidden');
+    };
+
+    window.closeAdminModal = function () {
+      document.getElementById('admin-modal').classList.add('hidden');
+    };
+
+    window.verifyAdminLogin = function () {
+      const entered = document.getElementById('admin-pass-input').value.trim();
+      if (entered === ADMIN_PASSWORD) {
+        document.getElementById('admin-login-view').classList.add('hidden');
+        document.getElementById('admin-dashboard-view').classList.remove('hidden');
+      } else {
+        alert('തെറ്റായ പാസ്‌വേഡ്! വീണ്ടും ശ്രമിക്കുക.');
+      }
+    };
+
+    // പുതിയ അറിയിപ്പ് സേവ് ചെയ്യാൻ
+    window.addAnnouncement = async function () {
+      if (!db) { alert('ആദ്യം firebaseConfig കോഡിൽ ചേർക്കുക.'); return; }
+      const text = document.getElementById('new-announcement-input').value.trim();
+      if (!text) { alert('അറിയിപ്പ് ടൈപ്പ് ചെയ്യുക.'); return; }
+
+      try {
+        await addDoc(collection(db, "announcements"), {
+          text: text,
+          createdAt: Date.now()
+        });
+        document.getElementById('new-announcement-input').value = '';
+        alert('അറിയിപ്പ് വിജയകരമായി ചേർത്തു!');
+      } catch (e) {
+        alert('Error: ' + e.message);
+      }
+    };
+
+    // അറിയിപ്പ് ഡിലീറ്റ് ചെയ്യാൻ
+    window.deleteAnnouncement = async function (id) {
+      if (!db) return;
+      if (confirm('ഈ അറിയിപ്പ് നീക്കം ചെയ്യട്ടെ?')) {
+        await deleteDoc(doc(db, "announcements", id));
+      }
+    };
+
+    // പുതിയ മത്സരഫലം സേവ് ചെയ്യാൻ
+    window.addResult = async function () {
+      if (!db) { alert('ആദ്യം firebaseConfig കോഡിൽ ചേർക്കുക.'); return; }
+      const category = document.getElementById('res-category').value;
+      const item = document.getElementById('res-item').value.trim();
+      const first = document.getElementById('res-first').value.trim();
+      const second = document.getElementById('res-second').value.trim();
+      const third = document.getElementById('res-third').value.trim();
+
+      if (!item || !first) {
+        alert('മത്സര ഇനവും ഒന്നാം സ്ഥാനവും നിർബന്ധമായും നൽകുക.');
+        return;
+      }
+
+      try {
+        await addDoc(collection(db, "results"), {
+          category,
+          item,
+          first,
+          second,
+          third,
+          createdAt: Date.now()
+        });
+        document.getElementById('res-item').value = '';
+        document.getElementById('res-first').value = '';
+        document.getElementById('res-second').value = '';
+        document.getElementById('res-third').value = '';
+        alert('മത്സരഫലം വിജയകരമായി പ്രസിദ്ധീകരിച്ചു!');
+      } catch (e) {
+        alert('Error: ' + e.message);
+      }
+    };
+
+    // മത്സരഫലം ഡിലീറ്റ് ചെയ്യാൻ
+    window.deleteResult = async function (id) {
+      if (!db) return;
+      if (confirm('ഈ മത്സരഫലം നീക്കം ചെയ്യട്ടെ?')) {
+        await deleteDoc(doc(db, "results", id));
+      }
+    };
+
+    // തത്സമയം ഡാറ്റാബേസിൽ നിന്നുള്ള മാറ്റങ്ങൾ സ്ക്രീനിൽ കാണിക്കാൻ
+    function startRealtimeListeners() {
+      // 1. അറിയിപ്പുകൾ (Announcements)
+      onSnapshot(collection(db, "announcements"), (snapshot) => {
+        const list = [];
+        snapshot.forEach(d => list.push({ id: d.id, ...d.data() }));
+        list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+        const homeListEl = document.getElementById('home-announcements-list');
+        const adminListEl = document.getElementById('admin-announcements-list');
+        const tickerEl = document.getElementById('live-ticker-text');
+
+        if (list.length === 0) {
+          tickerEl.innerHTML = '✦ മത്സരാർത്ഥികൾ നിർദ്ദേശിച്ച സമയത്തിന് 30 മിനിറ്റ് മുമ്പ് വേദിയിൽ റിപ്പോർട്ട് ചെയ്യേണ്ടതാണ്.';
+          homeListEl.innerHTML = `
+            <div class="p-2.5 bg-amber-50/60 rounded-xl border border-amber-100">
+              പുതിയ അറിയിപ്പുകൾ ഇവിടെ തത്സമയം കാണാം.
+            </div>
+          `;
+          adminListEl.innerHTML = '';
+          return;
+        }
+
+        tickerEl.innerHTML = list.map(a => `✦ ${escapeHtml(a.text)}`).join(' &nbsp;&nbsp;&nbsp;&nbsp; ');
+        homeListEl.innerHTML = list.map(a => `
+          <div class="p-2.5 bg-amber-50/70 rounded-xl border border-amber-100 text-slate-700">
+            📢 ${escapeHtml(a.text)}
+          </div>
+        `).join('');
+        adminListEl.innerHTML = list.map(a => `
+          <div class="flex items-center justify-between gap-2 bg-white p-2 rounded-lg border border-amber-200 text-[11px]">
+            <span class="truncate">${escapeHtml(a.text)}</span>
+            <button onclick="deleteAnnouncement('${escapeHtml(a.id)}')" class="text-red-600 font-bold shrink-0 px-1.5">നീക്കുക</button>
+          </div>
+        `).join('');
+      });
+
+      // 2. മത്സരഫലങ്ങൾ (Results)
+      onSnapshot(collection(db, "results"), (snapshot) => {
+        const list = [];
+        snapshot.forEach(d => list.push({ id: d.id, ...d.data() }));
+        list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+        const resultsEl = document.getElementById('live-results-container');
+        const adminResEl = document.getElementById('admin-results-list');
+
+        if (list.length === 0) {
+          resultsEl.innerHTML = `
+            <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 text-center text-xs text-slate-500">
+              ഇതുവരെ മത്സരഫലങ്ങൾ ഒന്നും പ്രസിദ്ധീകരിച്ചിട്ടില്ല.
+            </div>
+          `;
+          adminResEl.innerHTML = '';
+          return;
+        }
+
+        resultsEl.innerHTML = list.map(r => `
+          <div class="result-card bg-white p-4 rounded-2xl shadow-sm border border-slate-100">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-bold bg-purple-100 text-purple-800 px-2.5 py-0.5 rounded-full shrink-0">${escapeHtml(r.category)}</span>
+              <span class="text-xs font-extrabold text-slate-800 text-right">${escapeHtml(r.item)}</span>
+            </div>
+            <div class="mt-2.5 space-y-1.5 text-xs">
+              <div class="flex justify-between gap-2 py-1 border-b border-slate-100">
+                <span class="text-slate-500 shrink-0">🥇 ഒന്നാം സ്ഥാനം</span>
+                <span class="font-bold text-slate-800 text-right">${escapeHtml(r.first)}</span>
+              </div>
+              ${r.second ? `
+              <div class="flex justify-between gap-2 py-1 border-b border-slate-100">
+                <span class="text-slate-500 shrink-0">🥈 രണ്ടാം സ്ഥാനം</span>
+                <span class="font-bold text-slate-800 text-right">${escapeHtml(r.second)}</span>
+              </div>` : ''}
+              ${r.third ? `
+              <div class="flex justify-between gap-2 py-1">
+                <span class="text-slate-500 shrink-0">🥉 മൂന്നാം സ്ഥാനം</span>
+                <span class="font-bold text-slate-800 text-right">${escapeHtml(r.third)}</span>
+              </div>` : ''}
+            </div>
+          </div>
+        `).join('');
+
+        adminResEl.innerHTML = list.map(r => `
+          <div class="flex items-center justify-between gap-2 bg-white p-2 rounded-lg border border-purple-200 text-[11px]">
+            <span class="truncate font-semibold">${escapeHtml(r.category)} - ${escapeHtml(r.item)}</span>
+            <button onclick="deleteResult('${escapeHtml(r.id)}')" class="text-red-600 font-bold shrink-0 px-1.5">നീക്കുക</button>
+          </div>
+        `).join('');
+      });
     }
   </script>
 
